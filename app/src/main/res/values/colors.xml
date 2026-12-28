@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="teleweb_azure">#FF0088CC</color>
+    <color name="teleweb_azure_dark">#FF0061A8</color>
+    <color name="teleweb_ice">#FFF4F8FC</color>
+    <color name="teleweb_night">#FF0C1622</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
