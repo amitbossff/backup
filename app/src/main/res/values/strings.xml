@@ -1,0 +1,88 @@
+<resources>
+    <string name="app_name">TeleWeb</string>
+    <string name="app_tagline">Fast Telegram Web wrapper</string>
+
+    <!-- Top bar & quick controls -->
+    <string name="action_reload">Reload</string>
+    <string name="action_desktop_mode">Desktop mode</string>
+    <string name="action_mobile_mode">Mobile mode</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_show_controls">Show controls</string>
+    <string name="action_hide_controls">Fullscreen</string>
+    <string name="action_go_back">Back</string>
+    <string name="action_open_external">Open in browser</string>
+    <string name="badge_desktop">PC</string>
+    <string name="badge_engine_k">Web K</string>
+    <string name="badge_engine_a">Web A</string>
+
+    <!-- Loading & Offline states -->
+    <string name="loading_connecting">Connecting to Telegram Web…</string>
+    <string name="loading_subtitle">PC-style login · QR or phone number</string>
+    <string name="offline_title">No Connection</string>
+    <string name="offline_description">Check your internet connection and tap retry to continue chatting on Telegram Web.</string>
+    <string name="offline_retry">Retry</string>
+    <string name="offline_switch_engine">Try %1$s</string>
+
+    <!-- Settings sheet -->
+    <string name="settings_title">TeleWeb Controls</string>
+    <string name="settings_subtitle">Smooth Telegram Web wrapper settings</string>
+    <string name="section_client">Telegram Web Engine</string>
+    <string name="engine_k_title">Web K</string>
+    <string name="engine_k_desc">Fast &amp; responsive (recommended)</string>
+    <string name="engine_a_title">Web A</string>
+    <string name="engine_a_desc">Alternative rich interface</string>
+
+    <string name="section_display">Display &amp; View</string>
+    <string name="pref_desktop_title">PC / Desktop View</string>
+    <string name="pref_desktop_desc">Full desktop layout with pinch-to-zoom</string>
+    <string name="pref_fullscreen_title">Immersive Fullscreen</string>
+    <string name="pref_fullscreen_desc">Hide top bar for maximum chat space</string>
+    <string name="pref_keep_screen_on_title">Keep Screen On</string>
+    <string name="pref_keep_screen_on_desc">Prevent screen dimming while chatting</string>
+    <string name="pref_text_zoom_title">Text Scale</string>
+    <string name="pref_theme_title">App Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="section_storage">Session &amp; Storage</string>
+    <string name="action_clear_cache">Clear Cache</string>
+    <string name="action_clear_cache_desc">Frees temporary files without logging out</string>
+    <string name="action_clear_session">Reset Session / Log Out</string>
+    <string name="action_clear_session_desc">Clears cookies and signs out all accounts</string>
+
+    <string name="confirm_logout_title">Reset Telegram Session?</string>
+    <string name="confirm_logout_body">This will clear saved cookies and local data. You will need to log in again with QR code or phone number.</string>
+    <string name="confirm_logout_positive">Reset</string>
+    <string name="confirm_cancel">Cancel</string>
+
+    <string name="footer_version">TeleWeb v%1$s · Universal APK</string>
+
+    <!-- Feedback messages -->
+    <string name="msg_press_back_again">Press back again to exit TeleWeb</string>
+    <string name="msg_cache_cleared">Cache cleared</string>
+    <string name="msg_session_reset">Session reset — ready to log in</string>
+    <string name="msg_download_started">Downloading %1$s…</string>
+    <string name="msg_download_saved">Saved %1$s to Downloads</string>
+    <string name="msg_download_failed">Download failed</string>
+    <string name="msg_no_browser">No external app found to open link</string>
+    <string name="msg_desktop_enabled">PC Desktop view enabled</string>
+    <string name="msg_mobile_enabled">Mobile-fit view enabled</string>
+    <string name="msg_permission_denied">Camera/microphone permission is needed for calls or voice notes</string>
+    <string name="msg_file_picker_failed">Could not open file picker</string>
+    <string name="msg_switched_engine">Switched to %1$s</string>
+    <string name="msg_copied_and_cleared">Copied %1$d item(s) &amp; cleared</string>
+    <string name="msg_nothing_to_copy">Select messages first to copy</string>
+    <string name="msg_refresh_rate_set">Refresh rate: %1$s</string>
+
+    <!-- Refresh Rate Selector -->
+    <string name="pref_refresh_rate_title">Refresh Rate</string>
+    <string name="refresh_rate_auto">Auto</string>
+
+    <!-- Accessibility descriptions -->
+    <string name="cd_app_logo">TeleWeb paper plane emblem</string>
+    <string name="cd_floating_controls">Open TeleWeb quick controls</string>
+    <string name="cd_offline_icon">Offline signal indicator</string>
+    <string name="cd_external_browser">Open current page in browser</string>
+    <string name="cd_copy_collected">Copy collected IDs and clear</string>
+</resources>
