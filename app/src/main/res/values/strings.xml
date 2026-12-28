@@ -75,9 +75,44 @@
     <string name="msg_nothing_to_copy">Select messages first to copy</string>
     <string name="msg_refresh_rate_set">Refresh rate: %1$s</string>
 
-    <!-- Refresh Rate Selector -->
+    <!-- Refresh Rate, Sound & Haptics -->
     <string name="pref_refresh_rate_title">Refresh Rate</string>
     <string name="refresh_rate_auto">Auto</string>
+    <string name="pref_sound_title">Tap Sound</string>
+    <string name="pref_sound_desc">Play crisp sound on select and copy</string>
+    <string name="pref_haptics_title">Haptic Vibration</string>
+    <string name="pref_haptics_desc">Light vibration feedback on taps</string>
+
+    <!-- Bot Token Login & Console -->
+    <string name="section_bot">Bot Account</string>
+    <string name="action_bot_login">Bot Token Login</string>
+    <string name="action_bot_login_desc">Connect a bot via @BotFather token</string>
+    <string name="action_bot_connected">Connected: %1$s</string>
+    <string name="bot_login_title">Bot Token Login</string>
+    <string name="bot_login_subtitle_short">Telegram Bot API Console</string>
+    <string name="bot_login_desc">Paste your bot token from @BotFather to view incoming messages, reply to chats, and send messages directly.</string>
+    <string name="bot_token_label">Bot Token</string>
+    <string name="bot_paste_btn">Paste</string>
+    <string name="bot_connect_btn">Connect Bot</string>
+    <string name="bot_privacy_note">Your token stays strictly on this device and connects directly to api.telegram.org over HTTPS.</string>
+    <string name="bot_tab_inbox">Inbox</string>
+    <string name="bot_tab_send">Send</string>
+    <string name="bot_empty_title">No bot messages yet</string>
+    <string name="bot_empty_desc">Send a message to your bot on Telegram — updates auto-refresh every few seconds.</string>
+    <string name="bot_check_updates">Check Updates</string>
+    <string name="bot_reply_hint">Reply as bot…</string>
+    <string name="bot_send_btn">Send</string>
+    <string name="bot_target_label">Target Chat ID or @username</string>
+    <string name="bot_message_label">Message</string>
+    <string name="bot_message_hint">Write message to send…</string>
+    <string name="bot_html_title">HTML Formatting</string>
+    <string name="bot_html_desc">Allow &lt;b&gt;, &lt;i&gt;, &lt;code&gt;, &lt;a&gt; tags</string>
+    <string name="bot_disconnect_title">Disconnect Bot?</string>
+    <string name="bot_disconnect_body">This removes the saved bot token and cached bot messages from this device.</string>
+    <string name="bot_disconnect_confirm">Disconnect</string>
+    <string name="bot_copied_msg">Copied to clipboard</string>
+    <string name="bot_cd_toggle_token">Show or hide token</string>
+    <string name="bot_cd_copy_chat_id">Copy chat ID</string>
 
     <!-- Accessibility descriptions -->
     <string name="cd_app_logo">TeleWeb paper plane emblem</string>
