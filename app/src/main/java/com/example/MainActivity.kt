@@ -9,15 +9,31 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.AppThemeMode
+import com.example.data.BotTokenStore
 import com.example.data.CollectedIdsStore
 import com.example.data.PreferencesRepository
+import com.example.ui.BotConsoleScreen
+import com.example.ui.FeedbackHelper
 import com.example.ui.TeleWebScreen
 import com.example.ui.theme.TeleWebTheme
+import com.example.viewmodel.BotViewModel
 import com.example.viewmodel.TeleWebViewModel
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -30,6 +46,10 @@ class MainActivity : ComponentActivity() {
     )
   }
 
+  private val botViewModel: BotViewModel by viewModels {
+    BotViewModel.Factory(BotTokenStore(applicationContext))
+  }
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
@@ -39,6 +59,10 @@ class MainActivity : ComponentActivity() {
 
     setContent {
       val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+      val botState by botViewModel.uiState.collectAsStateWithLifecycle()
+      val feedback = remember { FeedbackHelper(applicationContext) }
+      var showBotConsole by rememberSaveable { mutableStateOf(false) }
+
       val systemDark = isSystemInDarkTheme()
       val useDarkTheme = when (uiState.preferences.themeMode) {
         AppThemeMode.SYSTEM -> systemDark
@@ -58,11 +82,41 @@ class MainActivity : ComponentActivity() {
         applyRefreshRate(uiState.preferences.refreshRateHz)
       }
 
+      LaunchedEffect(uiState.preferences.soundEnabled) {
+        feedback.setSoundEnabled(uiState.preferences.soundEnabled)
+      }
+
+      LaunchedEffect(uiState.preferences.hapticsEnabled) {
+        feedback.setHapticsEnabled(uiState.preferences.hapticsEnabled)
+      }
+
+      val connectedBotLabel = botState.profile?.let {
+        if (it.username.isNotBlank()) "@${it.username}" else it.firstName
+      }
+
       TeleWebTheme(darkTheme = useDarkTheme) {
-        TeleWebScreen(
-          viewModel = viewModel,
-          useDarkTheme = useDarkTheme,
-        )
+        Box(modifier = Modifier.fillMaxSize()) {
+          // Keep Telegram Web mounted underneath so switching to/from Bot Console is instant
+          TeleWebScreen(
+            viewModel = viewModel,
+            feedback = feedback,
+            useDarkTheme = useDarkTheme,
+            connectedBotLabel = connectedBotLabel,
+            onOpenBotConsole = { showBotConsole = true },
+          )
+
+          AnimatedVisibility(
+            visible = showBotConsole,
+            enter = slideInHorizontally { it / 2 } + fadeIn(),
+            exit = slideOutHorizontally { it / 2 } + fadeOut(),
+          ) {
+            BotConsoleScreen(
+              viewModel = botViewModel,
+              feedback = feedback,
+              onBackToWeb = { showBotConsole = false },
+            )
+          }
+        }
       }
     }
   }
