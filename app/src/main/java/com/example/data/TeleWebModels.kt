@@ -59,6 +59,8 @@ data class TeleWebPreferences(
   val desktopMode: Boolean = false,
   val immersiveFullscreen: Boolean = false,
   val keepScreenOn: Boolean = false,
+  val soundEnabled: Boolean = true,
+  val hapticsEnabled: Boolean = true,
   /** 0 = Auto (max hardware refresh rate), otherwise target Hz such as 30, 60, 90, 120, 144 */
   val refreshRateHz: Int = 0,
   val textZoomPercent: Int = 100,
