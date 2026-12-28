@@ -258,7 +258,7 @@ object TelegramSelectionTracker {
             }
           }
           scanNow(true);
-        }, 120);
+        }, 60);
       }, true);
 
       var observer = new MutationObserver(scheduleScan);
