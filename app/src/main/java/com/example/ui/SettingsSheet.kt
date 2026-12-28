@@ -30,8 +30,11 @@ import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.OpenInBrowser
+import androidx.compose.material.icons.rounded.SmartToy
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material.icons.rounded.Vibration
+import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -80,9 +83,13 @@ fun SettingsBottomSheet(
   onDesktopModeChange: (Boolean) -> Unit,
   onFullscreenChange: (Boolean) -> Unit,
   onKeepScreenOnChange: (Boolean) -> Unit,
+  onSoundEnabledChange: (Boolean) -> Unit,
+  onHapticsEnabledChange: (Boolean) -> Unit,
   onRefreshRateChange: (Int) -> Unit,
   onTextZoomChange: (Int) -> Unit,
   onThemeModeChange: (AppThemeMode) -> Unit,
+  connectedBotLabel: String?,
+  onOpenBotConsole: () -> Unit,
   onOpenExternal: () -> Unit,
   onClearCache: () -> Unit,
   onRequestResetSession: () -> Unit,
@@ -176,6 +183,45 @@ fun SettingsBottomSheet(
         )
       }
 
+      Spacer(modifier = Modifier.height(18.dp))
+
+      // Section: Bot Account
+      SectionHeader(title = stringResource(id = R.string.section_bot))
+      Spacer(modifier = Modifier.height(8.dp))
+      Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = if (!connectedBotLabel.isNullOrBlank()) {
+          MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+        } else {
+          MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+        },
+        border = BorderStroke(
+          1.dp,
+          if (!connectedBotLabel.isNullOrBlank()) {
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+          } else {
+            MaterialTheme.colorScheme.outlineVariant
+          },
+        ),
+        modifier = Modifier.fillMaxWidth(),
+      ) {
+        SettingsActionRow(
+          icon = Icons.Rounded.SmartToy,
+          iconTint = MaterialTheme.colorScheme.primary,
+          title = stringResource(id = R.string.action_bot_login),
+          subtitle = if (!connectedBotLabel.isNullOrBlank()) {
+            stringResource(id = R.string.action_bot_connected, connectedBotLabel)
+          } else {
+            stringResource(id = R.string.action_bot_login_desc)
+          },
+          onClick = {
+            onDismiss()
+            onOpenBotConsole()
+          },
+          testTag = "action_bot_login_row",
+        )
+      }
+
       Spacer(modifier = Modifier.height(22.dp))
 
       // Section: Display & View (includes Mobile/PC switch + Refresh Rate chips)
@@ -205,6 +251,24 @@ fun SettingsBottomSheet(
             checked = preferences.immersiveFullscreen,
             onCheckedChange = onFullscreenChange,
             testTag = "toggle_fullscreen",
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.padding(horizontal = 16.dp))
+          SettingsToggleRow(
+            icon = Icons.Rounded.VolumeUp,
+            title = stringResource(id = R.string.pref_sound_title),
+            subtitle = stringResource(id = R.string.pref_sound_desc),
+            checked = preferences.soundEnabled,
+            onCheckedChange = onSoundEnabledChange,
+            testTag = "toggle_sound_enabled",
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.padding(horizontal = 16.dp))
+          SettingsToggleRow(
+            icon = Icons.Rounded.Vibration,
+            title = stringResource(id = R.string.pref_haptics_title),
+            subtitle = stringResource(id = R.string.pref_haptics_desc),
+            checked = preferences.hapticsEnabled,
+            onCheckedChange = onHapticsEnabledChange,
+            testTag = "toggle_haptics_enabled",
           )
           HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.padding(horizontal = 16.dp))
           SettingsToggleRow(
