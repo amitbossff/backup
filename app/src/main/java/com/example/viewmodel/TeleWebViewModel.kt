@@ -40,6 +40,9 @@ class TeleWebViewModel(
   private val _commands = MutableSharedFlow<TeleWebCommand>(extraBufferCapacity = 8)
   val commands: SharedFlow<TeleWebCommand> = _commands.asSharedFlow()
 
+  private val _selectSoundEvents = MutableSharedFlow<Unit>(extraBufferCapacity = 16)
+  val selectSoundEvents: SharedFlow<Unit> = _selectSoundEvents.asSharedFlow()
+
   fun setAvailableRefreshRates(rates: List<Int>) {
     val clean = rates.distinct().sorted()
     _uiState.update { it.copy(availableRefreshRates = clean) }
@@ -102,6 +105,7 @@ class TeleWebViewModel(
    */
   fun onItemsCaptured(activeCount: Int, incomingItems: List<SelectedMessageItem>) {
     val incomingEntries = CollectedIdsStore.extractEntries(incomingItems)
+    var shouldPlaySound = false
     _uiState.update { state ->
       val merged = LinkedHashSet<String>(state.collected.items)
       var added = false
@@ -111,6 +115,7 @@ class TeleWebViewModel(
       val finalList = if (added) merged.toList() else state.collected.items
       if (added) {
         collectedIdsStore.save(finalList, commitNow = true)
+        shouldPlaySound = true
       }
       state.copy(
         collected = CollectedIdsState(
@@ -118,6 +123,9 @@ class TeleWebViewModel(
           reportedActiveCount = activeCount,
         )
       )
+    }
+    if (shouldPlaySound) {
+      _selectSoundEvents.tryEmit(Unit)
     }
   }
 
@@ -197,6 +205,20 @@ class TeleWebViewModel(
     preferencesRepository.saveKeepScreenOn(enabled)
     _uiState.update { state ->
       state.copy(preferences = state.preferences.copy(keepScreenOn = enabled))
+    }
+  }
+
+  fun setSoundEnabled(enabled: Boolean) {
+    preferencesRepository.saveSoundEnabled(enabled)
+    _uiState.update { state ->
+      state.copy(preferences = state.preferences.copy(soundEnabled = enabled))
+    }
+  }
+
+  fun setHapticsEnabled(enabled: Boolean) {
+    preferencesRepository.saveHapticsEnabled(enabled)
+    _uiState.update { state ->
+      state.copy(preferences = state.preferences.copy(hapticsEnabled = enabled))
     }
   }
 
