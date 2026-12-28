@@ -1,0 +1,6 @@
+{
+  "name": "TeleWeb",
+  "description": "Fast, smooth Android wrapper for Telegram Web with PC-like login, desktop mode toggle, downloads, and clean Material 3 UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
