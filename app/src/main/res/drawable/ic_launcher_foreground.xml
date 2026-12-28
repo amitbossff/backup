@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Crisp geometric origami paper plane inside 66dp safe zone -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M28.5,53.2 L76.8,33.6 C79.0,32.7 81.2,34.7 80.5,37.0 L71.4,71.2 C70.8,73.5 68.1,74.4 66.2,73.0 L53.4,63.2 L46.2,70.0 C45.0,71.1 43.0,70.3 43.0,68.6 L43.0,58.6 L68.8,41.6 L41.2,55.2 L28.9,57.4 C26.8,57.8 26.5,54.0 28.5,53.2 Z" />
+    <!-- Subtle inner fold shadow for crisp origami depth -->
+    <path
+        android:fillColor="#FFD3EEFC"
+        android:pathData="M43.0,58.6 L43.0,68.6 C43.0,70.3 45.0,71.1 46.2,70.0 L53.4,63.2 L68.8,41.6 L43.0,58.6 Z" />
+    <!-- Dynamic mid-fold highlight -->
+    <path
+        android:fillColor="#FFA9DCF8"
+        android:pathData="M43.0,58.6 L47.2,61.8 L68.8,41.6 L43.0,58.6 Z" />
+</vector>
