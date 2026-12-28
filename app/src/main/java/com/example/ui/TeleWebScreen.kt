@@ -47,6 +47,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
@@ -58,6 +59,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -74,15 +76,33 @@ import kotlinx.coroutines.launch
 @Composable
 fun TeleWebScreen(
   viewModel: TeleWebViewModel,
+  feedback: FeedbackHelper,
   useDarkTheme: Boolean,
+  connectedBotLabel: String?,
+  onOpenBotConsole: () -> Unit,
 ) {
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
   val context = LocalContext.current
+  val localView = LocalView.current
   val activity = LocalActivity.current
   val snackbarHostState = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
   val webViewController = remember { WebViewController() }
   var lastBackPressMs by remember { mutableLongStateOf(0L) }
+
+  LaunchedEffect(uiState.preferences.soundEnabled) {
+    feedback.setSoundEnabled(uiState.preferences.soundEnabled)
+  }
+
+  LaunchedEffect(uiState.preferences.hapticsEnabled) {
+    feedback.setHapticsEnabled(uiState.preferences.hapticsEnabled)
+  }
+
+  LaunchedEffect(viewModel, feedback, localView) {
+    viewModel.selectSoundEvents.collect {
+      feedback.playSelect(localView)
+    }
+  }
 
   val showSnackbar: (String) -> Unit = remember {
     { message ->
@@ -93,15 +113,17 @@ fun TeleWebScreen(
     }
   }
 
-  val onCopyCollected: () -> Unit = remember(viewModel, context) {
+  val onCopyCollected: () -> Unit = remember(viewModel, context, feedback, localView) {
     {
       val result = viewModel.copyAndClearCollected()
       if (result != null) {
         val (text, count) = result
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText("TeleWeb IDs", text))
+        feedback.playCopy(localView)
         showSnackbar(context.getString(R.string.msg_copied_and_cleared, count))
       } else {
+        feedback.playTap(localView)
         showSnackbar(context.getString(R.string.msg_nothing_to_copy))
       }
     }
@@ -161,8 +183,14 @@ fun TeleWebScreen(
             desktopMode = uiState.preferences.desktopMode,
             collectedCount = uiState.collected.displayCount,
             onCopyCollected = onCopyCollected,
-            onReload = { viewModel.reload() },
-            onOpenSettings = { viewModel.setSettingsSheetVisible(true) },
+            onReload = {
+              feedback.playTap(localView)
+              viewModel.reload()
+            },
+            onOpenSettings = {
+              feedback.playTap(localView)
+              viewModel.setSettingsSheetVisible(true)
+            },
           )
         }
 
@@ -298,13 +326,29 @@ fun TeleWebScreen(
       },
       onFullscreenChange = viewModel::setImmersiveFullscreen,
       onKeepScreenOnChange = viewModel::setKeepScreenOn,
+      onSoundEnabledChange = { enabled ->
+        viewModel.setSoundEnabled(enabled)
+        feedback.setSoundEnabled(enabled)
+        if (enabled) feedback.playSelect(localView)
+      },
+      onHapticsEnabledChange = { enabled ->
+        viewModel.setHapticsEnabled(enabled)
+        feedback.setHapticsEnabled(enabled)
+        if (enabled) feedback.playTap(localView)
+      },
       onRefreshRateChange = { hz ->
+        feedback.playTap(localView)
         viewModel.setRefreshRateHz(hz)
         val label = if (hz == 0) context.getString(R.string.refresh_rate_auto) else "${hz}Hz"
         showSnackbar(context.getString(R.string.msg_refresh_rate_set, label))
       },
       onTextZoomChange = viewModel::setTextZoom,
       onThemeModeChange = viewModel::setThemeMode,
+      connectedBotLabel = connectedBotLabel,
+      onOpenBotConsole = {
+        feedback.playTap(localView)
+        onOpenBotConsole()
+      },
       onOpenExternal = {
         try {
           val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uiState.currentUrl))
